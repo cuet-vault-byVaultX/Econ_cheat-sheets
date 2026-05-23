@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUET 2026 Economics Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1e2530;
+    --orange: #e8730c;
+    --orange-light: #ff8c2a;
+    --gold: #f0c040;
+    --green: #3fb950;
+    --red: #f85149;
+    --blue: #58a6ff;
+    --teal: #39d0c0;
+    --purple: #bc8cff;
+    --white: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #1a0a00 50%, #0d1117 100%);
+    border-bottom: 3px solid var(--orange);
+    padding: 36px 40px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(232,115,12,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-year {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .hero-title span { color: var(--orange); }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .hero-tags {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  /* ── STATS BADGES ── */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 20px;
+    text-align: center;
+    min-width: 80px;
+  }
+  .stat-num {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .stat-lbl {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 32px 60px;
+  }
+
+  /* ── UNIT HEADER ── */
+  .unit-header {
+    background: linear-gradient(90deg, var(--orange) 0%, #b35500 100%);
+    border-radius: 6px 6px 0 0;
+    padding: 10px 18px;
+    margin-top: 36px;
+    margin-bottom: 0;
+  }
+  .unit-header h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  /* ── CHAPTER BLOCK ── */
+  .chapter {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .chapter-header {
+    background: var(--bg3);
+    border-bottom: 2px solid var(--gold);
+    padding: 9px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .chapter-header h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .chapter-body {
+    padding: 16px 18px;
+  }
+
+  /* ── TWO-COL GRID ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px 24px;
+  }
+  @media (max-width: 760px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+
+  /* ── SUB-SECTION LABEL ── */
+  .sub-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+  }
+
+  /* ── BULLET LIST ── */
+  ul.facts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.facts li {
+    padding: 3px 0 3px 14px;
+    position: relative;
+    font-size: 13px;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+  }
+  ul.facts li:last-child { border-bottom: none; }
+  ul.facts li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  ul.facts li strong { color: var(--gold); }
+  ul.facts li .key { color: var(--orange-light); font-weight: 600; }
+
+  /* ── FORMULA BOX ── */
+  .formula-box {
+    background: rgba(232,115,12,0.08);
+    border: 1px solid rgba(232,115,12,0.25);
+    border-left: 3px solid var(--orange);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    color: var(--white);
+    margin-bottom: 6px;
+    word-break: break-word;
+  }
+  .formula-box span { color: var(--orange-light); font-weight: 500; }
+
+  /* ── RATE TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 8px;
+  }
+  thead tr { background: rgba(232,115,12,0.2); }
+  thead th {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--orange-light);
+    padding: 7px 10px;
+    text-align: left;
+    border-bottom: 2px solid var(--orange);
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:nth-child(even) { background: rgba(30,37,48,0.6); }
+  tbody td {
+    padding: 6px 10px;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  tbody td:first-child { color: var(--gold); font-weight: 600; }
+  tbody td:nth-child(2) { color: var(--green); font-weight: 700; font-family: 'Roboto Mono', monospace; }
+
+  /* ── MISTAKES TABLE ── */
+  .mistakes-table thead th { color: var(--white); }
+  .mistakes-table tbody td:first-child { color: var(--white); font-weight: 600; }
+  .mistakes-table tbody td:nth-child(2) { color: var(--red); font-weight: normal; font-family: inherit; }
+  .mistakes-table tbody td:nth-child(3) { color: var(--green); font-weight: normal; }
+  .wrong { color: var(--red) !important; }
+  .right { color: var(--green) !important; }
+
+  /* ── ECONOMISTS TABLE ── */
+  .eco-table tbody td:first-child { color: var(--blue); }
+  .eco-table tbody td:nth-child(2) { color: var(--white); font-family: inherit; font-weight: normal; }
+
+  /* ── DATES / TIMELINE ── */
+  .dates-table tbody td:first-child { color: var(--teal); font-weight: 700; font-family: 'Roboto Mono', monospace; }
+  .dates-table tbody td:nth-child(2) { color: var(--white); font-family: inherit; font-weight: normal; }
+
+  /* ── ONE-LINERS TABLE ── */
+  .oneliners-table tbody td:first-child { color: var(--purple); font-weight: 700; font-family: inherit; }
+  .oneliners-table tbody td:nth-child(2) { color: var(--white); font-family: inherit; font-weight: normal; }
+
+  /* ── FORMULAS TABLE ── */
+  .fml-table tbody td:first-child { color: var(--gold); }
+  .fml-table tbody td:nth-child(2) { color: var(--teal); font-family: 'Roboto Mono', monospace; font-size: 11.5px; font-weight: normal; }
+
+  /* ── NUMERICAL EXAMPLES ── */
+  .num-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 760px) { .num-grid { grid-template-columns: 1fr; } }
+  .num-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .num-card h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    color: var(--teal);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  .num-card p, .num-card ul { font-size: 12.5px; margin-bottom: 3px; }
+  .num-card ul { padding-left: 14px; }
+  .num-card li { margin-bottom: 2px; }
+  .num-card .ans { color: var(--green); font-weight: 600; }
+
+  /* ── IMPORTANT NOTE ── */
+  .note-box {
+    background: rgba(248,81,73,0.1);
+    border: 1px solid rgba(248,81,73,0.3);
+    border-left: 4px solid var(--red);
+    border-radius: 4px;
+    padding: 7px 12px;
+    margin: 8px 0;
+    font-size: 12.5px;
+    color: #ffa3a0;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+    margin: 10px 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--bg2);
+    border-top: 2px solid var(--orange);
+    text-align: center;
+    padding: 16px 20px;
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-top: 40px;
+  }
+  .footer span { color: var(--orange); }
+
+  /* ── BADGE ── */
+  .vault-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* standalone unit header when chapter spans unit boundary */
+  .unit-standalone {
+    background: linear-gradient(90deg, var(--orange) 0%, #b35500 100%);
+    border-radius: 6px;
+    padding: 10px 18px;
+    margin-top: 36px;
+    margin-bottom: 12px;
+  }
+  .unit-standalone h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  .section-gap { margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<div class="hero">
+  <div class="hero-year">CUET 2026</div>
+  <div class="hero-title"><span>ECONOMICS</span> CHEAT SHEET</div>
+  <div class="hero-sub">Microeconomics | Macroeconomics | Indian Economic Development</div>
+  <div class="hero-tags">Formulas | Key Concepts | Common Mistakes | One-Liners | Dates &amp; Committees</div>
+  <div class="stats">
+    <div class="stat"><span class="stat-num">3</span><span class="stat-lbl">Units</span></div>
+    <div class="stat"><span class="stat-num">11</span><span class="stat-lbl">Chapters</span></div>
+    <div class="stat"><span class="stat-num">25+</span><span class="stat-lbl">Formulas</span></div>
+    <div class="stat"><span class="stat-num">60+</span><span class="stat-lbl">Key Facts</span></div>
+    <div class="stat"><span class="stat-num">12</span><span class="stat-lbl">Mistake Traps</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<div class="container">
+
+  <!-- ─────────── UNIT I ─────────── -->
+  <div class="unit-header"><h2>Unit I — Microeconomics</h2></div>
+
+  <!-- CH 1 -->
+  <div class="chapter">
+    <div class="chapter-header"><h3>Chapter 1 — Introduction to Economics &amp; PPF</h3></div>
+    <div class="chapter-body">
+      <div class="two-col">
+        <div>
+          <ul class="facts">
+            <li><strong>Adam Smith</strong> → Economics = Science of Wealth; Founding Father of Modern Economics</li>
+            <li><strong>Lionel Robbins</strong> → Scarcity Definition: means scarce, ends unlimited; Scale of Preferences</li>
+            <li><strong>Alfred Marshall</strong> → Welfare Definition; Father of Microeconomics; Master of Partial Analysis</li>
+            <li><strong>Ragnar Frisch</strong> → Divided Economics into Micro and Macro</li>
+            <li><strong>Prof. Sener</strong> → Current/Modern Definition of Economics</li>
+            <li><strong>3 Central Problems:</strong> WHAT to produce, HOW to produce, FOR WHOM to produce</li>
+            <li><strong>Positive Economics</strong> → HOW mechanisms function (descriptive)</li>
+            <li><strong>Normative Economics</strong> → WHETHER mechanisms are desirable (prescriptive)</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="facts">
+            <li><strong>PPF</strong> = Production Possibility Frontier (also called PPC)</li>
+            <li><strong>MOC constant</strong> → PPF is a straight downward sloping line</li>
+            <li><strong>MOC increasing</strong> → PPF is concave to origin</li>
+            <li><strong>Recession/Unemployment</strong> → Economy operates INSIDE PPC (NOT a left shift of PPC)</li>
+            <li><strong>Left shift of PPC</strong> = actual permanent loss of resources or technology</li>
+            <li>PPC shows POTENTIAL output only, not what is actually produced</li>
+            <li><strong>New technology / Fit India Movement</strong> → Rightward shift in PPC</li>
+            <li><strong>China</strong> → centrally planned economy; <strong>USA</strong> → market economy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 2 -->
+  <div class="unit-header" style="border-radius:6px;margin-top:10px;margin-bottom:0;background:linear-gradient(90deg,#b35500,#7a3a00);"><h2 style="font-size:15px;">Chapter 2 — Consumer Behaviour</h2></div>
+  <div class="chapter" style="border-radius:0 0 6px 6px;">
+    <div class="chapter-body">
+      <div class="two-col">
+        <!-- Utility -->
+        <div>
+          <div class="sub-label">Utility Analysis</div>
+          <ul class="facts">
+            <li><strong>DMU</strong> = Law of Diminishing Marginal Utility = Fundamental Law of Satisfaction</li>
+            <li>DMU applies in short run only (NOT long run)</li>
+            <li><strong>MU</strong> = Utility from the last (marginal) unit consumed</li>
+            <li>TU rises as long as MU &gt; 0; TU is max when MU = 0; TU falls when MU &lt; 0</li>
+            <li>MU of money assumed CONSTANT in Cardinal approach (demand approach)</li>
+          </ul>
+          <div class="divider section-gap"></div>
+          <div class="sub-label">Indifference Curve (IC) Analysis</div>
+          <ul class="facts">
+            <li>IC = combinations of two goods giving equal satisfaction to consumer</li>
+            <li>Higher IC = more preferred (Monotonicity preference)</li>
+            <li>IC is downward sloping and convex to origin</li>
+            <li><strong>Perfect substitutes</strong> → MRS = Constant → IC is a straight line</li>
+            <li><strong>Perfect complements</strong> → MRS = 0 or infinity → IC is L-shaped</li>
+            <li>MRS diminishes due to Diminishing Rate of Technical Substitution</li>
+          </ul>
+        </div>
+        <!-- Budget Line & Equilibrium -->
+        <div>
+          <div class="sub-label">Budget Line (BL)</div>
+          <div class="formula-box"><span>Budget Line Equation:</span> P₁x₁ + P₂x₂ = M</div>
+          <div class="formula-box"><span>Slope of BL:</span> −P₁/P₂ (Marginal Rate of Exchange)</div>
+          <ul class="facts">
+            <li>Each point on BL shows RATIO OF PRICES of two goods — NOT MRS</li>
+            <li>MRS = Pₓ/Pᵧ ONLY at the equilibrium point on IC</li>
+            <li>P₁ increases → BL becomes steeper; pivots inward on horizontal axis</li>
+            <li>Income increases → BL shifts outward parallel to itself</li>
+          </ul>
+          <div class="divider section-gap"></div>
+          <div class="sub-label">Consumer Equilibrium</div>
+          <div class="formula-box"><span>Cardinal:</span> MUₓ / Pₓ = MUᵧ / Pᵧ</div>
+          <div class="formula-box"><span>Ordinal (IC):</span> MRSₓᵧ = Pₓ / Pᵧ</div>
+          <ul class="facts">
+            <li>If MRSₓᵧ &gt; Pₓ/Pᵧ → buy MORE of X</li>
+            <li>If MRSₓᵧ &lt; Pₓ/Pᵧ → buy MORE of Y</li>
+            <li>Consumer equilibrium: IC tangent to Budget Line</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider section-gap"></div>
+      <div class="two-col">
+        <div>
+          <div class="sub-label">Demand &amp; Elasticity</div>
+          <ul class="facts">
+            <li><strong>Law of Demand</strong> → Qualitative inverse relationship (P up, Qd down)</li>
+            <li><strong>Price Elasticity (Ed)</strong> → Quantitative measure; Ed is a pure number (no units)</li>
+            <li><div class="formula-box" style="margin:4px 0;display:inline-block;width:100%;"><span>Ed =</span> −(1/Slope of DD) × (P/Q)</div></li>
+            <li><strong>Perfectly elastic:</strong> Ed = ∞ (horizontal line)</li>
+            <li><strong>Perfectly inelastic:</strong> Ed = 0 (vertical line)</li>
+            <li><strong>Essentials:</strong> Ed &lt; 1 (Inelastic) | <strong>Luxuries:</strong> Ed &gt; 1 (Elastic)</li>
+            <li><strong>Giffen goods</strong> → upward sloping DD (strongly negative income effect)</li>
+            <li>Pulses → elastic demand (many close substitutes available)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub-label">Types of Goods</div>
+          <ul class="facts">
+            <li><strong>Normal goods:</strong> Income rises → Demand rises (positive income effect)</li>
+            <li><strong>Inferior goods:</strong> Income rises → Demand falls (negative income effect)</li>
+            <li><strong>Giffen goods:</strong> Price rises → Demand rises (upward sloping DD curve)</li>
+            <li><strong>Veblen/Luxury goods:</strong> Higher price → more demanded (status/snob effect)</li>
+            <li><strong>Substitute goods:</strong> Cross elasticity &gt; 0 (e.g. tea &amp; coffee)</li>
+            <li><strong>Complementary goods:</strong> Cross elasticity &lt; 0 (e.g. car &amp; petrol)</li>
+            <li>Supply shifts → price and quantity move in OPPOSITE directions</li>
+            <li>Demand shifts → price and quantity move in SAME direction</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 3 -->
+  <div class="unit-header" style="border-radius:6px;margin-top:10px;margin-bottom:0;background:linear-gradient(90deg,#b35500,#7a3a00);"><h2 style="font-size:15px;">Chapter 3 — Theory of the Firm: Costs, Revenue &amp; Market Structures</h2></div>
+  <div class="chapter" style="border-radius:0 0 6px 6px;">
+    <div class="chapter-body">
+      <div class="two-col">
+        <!-- Cost -->
+        <div>
+          <div class="sub-label">Cost Formulas</div>
+          <div class="formula-box"><span>TC:</span> TFC + TVC = AC × Q</div>
+          <div class="formula-box"><span>MC:</span> ΔVC/ΔQ = ΔTC/ΔQ = TCₙ − TCₙ₋₁</div>
+          <div class="formula-box"><span>AVC:</span> TVC/Q = AC − AFC</div>
+          <div class="formula-box"><span>AFC:</span> TFC/Q (falls continuously as output rises)</div>
+          <div class="formula-box"><span>AC:</span> AFC + AVC = TC/Q</div>
+          <div class="divider section-gap"></div>
+          <div class="sub-label">Key Cost Rules</div>
+          <ul class="facts">
+            <li>Area under MC curve = TVC (Total Variable Cost), NOT TC</li>
+            <li>AC and AVC NEVER meet: gap between them (AFC) never becomes zero</li>
+            <li>Initially, AC may still fall even when AVC rises if fall in AFC &gt; rise in AVC</li>
+            <li>In long run: TFC = 0, so TC coincides with TVC</li>
+            <li>Normal Profit = Part of TC (opportunity cost of entrepreneur)</li>
+            <li>MC is inversely related to MP of variable factor</li>
+          </ul>
+        </div>
+        <!-- Revenue -->
+        <div>
+          <div class="sub-label">Revenue Formulas</div>
+          <div class="formula-box"><span>AR:</span> TR/Q = Price (in ALL market structures)</div>
+          <div class="formula-box"><span>TR:</span> P × Q = AR × Q = Sum of MR</div>
+          <div class="formula-box"><span>MR:</span> TRₙ − TRₙ₋₁ = ΔTR/ΔQ</div>
+          <div class="note-box">■ TC is NOT equal to Sum of MC. Only TR = Sum of MR. TVC = Sum of MC</div>
+          <div class="divider section-gap"></div>
+          <div class="sub-label">Break-Even &amp; Shut-Down</div>
+          <ul class="facts">
+            <li><strong>Break-Even Point:</strong> TR = TC → AR = AC → Normal profit earned</li>
+            <li><strong>Shut-Down Point:</strong> TR = TVC (firm shuts if TR falls below TVC)</li>
+            <li>TR &gt; TC → Supernormal/Abnormal Profit</li>
+            <li>TR &lt; TC → Economic Loss</li>
+          </ul>
+          <div class="divider section-gap"></div>
+          <div class="sub-label">Perfect Competition</div>
+          <ul class="facts">
+            <li>AR = MR = Price → ONLY in Perfect Competition</li>
+            <li>AR = Price → true in ALL markets (PC, Monopoly, Monopolistic)</li>
+            <li>LR equilibrium: P = min AC. SR equilibrium: P = min AVC</li>
+            <li>Kinked demand curve → Paul Sweezy (explains price rigidity in Oligopoly)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider section-gap"></div>
+      <div class="two-col">
+        <div>
+          <div class="sub-label">Production &amp; Returns to Scale</div>
+          <ul class="facts">
+            <li><strong>Stage I:</strong> MP rising → TP increases at increasing rate</li>
+            <li><strong>Stage II:</strong> MP falling but positive → TP rises at decreasing rate (rational stage)</li>
+            <li><strong>Stage III:</strong> MP negative → TP falls</li>
+            <li>Inflexion point = MP is at maximum</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub-label">Cobb-Douglas &amp; LR Curves</div>
+          <div class="formula-box"><span>Q =</span> L<sup>α</sup> × K<sup>β</sup></div>
+          <ul class="facts">
+            <li>α + β = 1 → CRS | α + β &gt; 1 → IRS | α + β &lt; 1 → DRS</li>
+            <li>LR Average Cost Curve = Planning Curve</li>
+            <li>SAC (Short-run AC) = Plant Curve</li>
+            <li><div class="formula-box" style="margin:2px 0;display:inline-block;width:100%;"><span>MRP_L =</span> MR × MP_L (Marginal Revenue Product of Labour)</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────── UNIT II ─────────── -->
+  <div class="unit-header" style="margin-top:36px;"><h2>Unit II — Macroeconomics</h2></div>
+
+  <!-- CH 5 -->
+  <div class="chapter">
+    <div class="chapter-header"><h3>Chapter 5 — National Income Accounting</h3></div>
+    <div class="chapter-body">
+      <div class="two-col">
+        <div>
+          <div class="sub-label">GDP Measurement Methods</div>
+          <div class="formula-box"><span>Expenditure Method:</span> GDP_MP = C + I + G + (X − M)</div>
+          <div class="formula-box"><span>Income Method:</span> GDP = w + P + IN + R</div>
+          <div class="formula-box"><span>Value Added Method:</span> GDP = Σ GVA across all sectors</div>
+          <div class="formula-box"><span>NNP_FC:</span> GDP_MP − Depreciation − Net Indirect Taxes + NFIA</div>
+          <div class="formula-box"><span>GVA_MP:</span> GVA_BP + Net Production Taxes</div>
+          <div class="formula-box"><span>Basic Price (BP):</span> Production Tax − Production Subsidy</div>
+          <div class="formula-box"><span>Market Price (MP):</span> BP + Net Indirect Taxes</div>
+          <div class="formula-box"><span>CPI:</span> (Prices_current / Prices_base) × 100</div>
+          <div class="formula-box"><span>GDP Deflator:</span> Nominal GDP / Real GDP × 100</div>
+        </div>
+        <div>
+          <div class="sub-label">Key NIA Facts</div>
+          <ul class="facts">
+            <li>CSD revised January 2015 → GVA_BP replaced GDP at Factor Cost</li>
+            <li>GDP Deflator does NOT include price of imported goods</li>
+            <li>CPI: weights are CONSTANT | GDP Deflator: weights change every year</li>
+            <li>Inventory = STOCK variable | Change in Inventory = FLOW variable</li>
+            <li>Change in Inventory = treated as Investment in National Income</li>
+            <li>NNP_FC = Money Income</li>
+            <li>Transfer income IS included in Personal Income of households</li>
+            <li>Interest on FIRM loan → included in NI</li>
+            <li>Interest on HOUSEHOLD loan → NOT included in NI</li>
+            <li>Interest on National Debt → NOT a factor payment</li>
+            <li>Fees to mechanic paid by firm → NOT included in NI</li>
+          </ul>
+          <div class="divider section-gap"></div>
+          <div class="sub-label">Real vs Nominal</div>
+          <ul class="facts">
+            <li>Real GDP = Nominal GDP adjusted for inflation</li>
+            <li>Real NI rising → welfare of people rising</li>
+            <li><div class="formula-box" style="margin:2px 0;display:inline-block;width:100%;"><span>Fisher:</span> Nominal Interest Rate = Real Interest Rate + Inflation Rate</div></li>
+            <li>WPI = Wholesale Price Index = Producers Price Index (in USA)</li>
+            <li>High-Powered Money = Monetary Base = Reserve Money (issued by RBI only)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider section-gap"></div>
+      <div class="sub-label">Money Supply Classification</div>
+      <div class="two-col">
+        <ul class="facts">
+          <li>M1 and M2 → Narrow Money</li>
+          <li>M3 and M4 → Broad Money</li>
+          <li>M1 = Currency in circulation + Demand Deposits + Other deposits with RBI</li>
+          <li>M3 = Most commonly used measure = Aggregate Monetary Resources</li>
+        </ul>
+        <ul class="facts">
+          <li>M1 = Most liquid | M4 = Least liquid</li>
+          <li>Interbank deposits → NOT part of money supply</li>
+          <li>Nominal interest rate = Real interest rate + Expected inflation (Fisher)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 6 -->
+  <div class="unit-header" style="border-radius:6px;margin-top:10px;margin-bottom:0;background:linear-gradient(90deg,#b35500,#7a3a00);"><h2 style="font-size:15px;">Chapter 6 — Aggregate Demand, Multiplier &amp; Keynesian Economics</h2></div>
+  <div class="chapter" style="border-radius:0 0 6px 6px;">
+    <div class="chapter-body">
+      <div class="two-col">
+        <div>
+          <div class="sub-label">AD Framework (Keynesian)</div>
+          <div class="formula-box"><span>Ex-ante AD:</span> C̄ + Ī + cY &nbsp;(c = MPC)</div>
+          <div class="formula-box"><span>Equilibrium Income:</span> Y* = (C̄ + Ī) / (1 − MPC)</div>
+          <div class="formula-box"><span>MPC + MPS = 1</span> | APC + APS = 1</div>
+          <ul class="facts" style="margin-top:8px;">
+            <li>APC falls, APS rises as National Income increases</li>
+            <li>At equilibrium: APC = APS (they are NOT always equal)</li>
+            <li>Consumption curve is upward sloping (constant MPC assumed)</li>
+            <li>Change in A (autonomous spending) → AD line SHIFTS up/down</li>
+            <li>Change in MPC → AD line SWINGS (slope of line changes)</li>
+            <li>Deficient Demand → unemployment | Excess Demand → inflationary gap</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub-label">Multiplier Formulas</div>
+          <div class="formula-box"><span>Expenditure Multiplier (k):</span> 1/(1−MPC) = 1/MPS</div>
+          <div class="formula-box"><span>Tax Multiplier:</span> −MPC/(1−MPC) = −MPC/MPS</div>
+          <div class="formula-box"><span>Balanced Budget Multiplier:</span> = 1 (ALWAYS)</div>
+          <ul class="facts" style="margin-top:8px;">
+            <li>MPC = 2 × MPS → 3MPS = 1 → MPS = 1/3, MPC = 2/3, k = 3</li>
+            <li>Classical economists: economy always at full employment</li>
+            <li>Keynes: economy can be in under-employment equilibrium</li>
+            <li>Great Depression 1929: USA unemployment rose from 3% to 25%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 7 -->
+  <div class="unit-header" style="border-radius:6px;margin-top:10px;margin-bottom:0;background:linear-gradient(90deg,#b35500,#7a3a00);"><h2 style="font-size:15px;">Chapter 7 — Money &amp; Banking</h2></div>
+  <div class="chapter" style="border-radius:0 0 6px 6px;">
+    <div class="chapter-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Monetary Instrument</th>
+            <th>Rate</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Repo Rate</td><td>6.00%</td><td>RBI BUYS securities from banks → injects money into economy</td></tr>
+          <tr><td>Reverse Repo Rate</td><td>3.35%</td><td>RBI SELLS securities to banks → absorbs money from economy</td></tr>
+          <tr><td>Bank Rate</td><td>6.25%</td><td>Rate at which RBI lends to commercial banks (long-term)</td></tr>
+          <tr><td>Cash Reserve Ratio (CRR)</td><td>4.50%</td><td>Fraction of deposits banks must keep as cash with RBI</td></tr>
+          <tr><td>Statutory Liquidity Ratio (SLR)</td><td>18% (max 40%)</td><td>Liquid assets banks must maintain as % of net demand &amp; time liabilities</td></tr>
+          <tr><td>Marginal Standing Facility (MSF)</td><td>Penal Rate</td><td>Emergency overnight borrowing by banks above Repo rate</td></tr>
+        </tbody>
+      </table>
+
+      <div class="divider section-gap"></div>
+      <div class="two-col">
+        <div>
+          <ul class="facts">
+            <li><strong>Fiat Money</strong> → No intrinsic value; legal tender by government order</li>
+            <li><strong>Plastic Money</strong> → Credit cards + Debit cards</li>
+            <li><strong>Liquidity Trap</strong> → Speculative demand for money becomes infinite at very low interest rates</li>
+            <li>Transaction demand = principal motive for holding money</li>
+            <li>Opportunity cost of holding cash = interest rate forgone on bank deposit</li>
+            <li><div class="formula-box" style="margin:2px 0;display:inline-block;width:100%;"><span>Money Multiplier:</span> 1 / CRR</div></li>
+            <li><div class="formula-box" style="margin:2px 0;display:inline-block;width:100%;"><span>Quantity Theory:</span> M × V = P × T (Crude: M = kPY)</div></li>
+          </ul>
+        </div>
+        <div>
+          <ul class="facts">
+            <li>Secondary deposits = Derivative deposits created by banks through lending</li>
+            <li>Credit Creation = creation of secondary/derivative deposits by commercial banks</li>
+            <li>Reserve Deposit Ratio = fraction of deposits banks keep as cash reserves</li>
+            <li><strong>Monetary Policy Committee (MPC)</strong> = 6 members (3 from RBI + 3 from Govt)</li>
+            <li><strong>Narasimham Committee I</strong> → Reduce CRR and SLR to improve bank profitability</li>
+            <li><strong>PJ Nayak Committee</strong> → Propose BIC (Bank Investment Company); Govt PSU share below 50%</li>
+            <li><strong>Sterilisation</strong> = central bank intervention to keep money supply stable vs external shocks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 8 -->
+  <div class="unit-header" style="border-radius:6px;margin-top:10px;margin-bottom:0;background:linear-gradient(90deg,#b35500,#7a3a00);"><h2 style="font-size:15px;">Chapter 8 — Government Budget &amp; Fiscal Policy</h2></div>
+  <div class="chapter" style="border-radius:0 0 6px 6px;">
+    <div class="chapter-body">
+      <div class="two-col">
+        <div>
+          <div class="sub-label">Budget Basics</div>
+          <ul class="facts">
+            <li>Union Budget → Article 112 of Constitution; presented on 1 February</li>
+            <li>Finance Bill → details of tax proposals alongside Annual Budget Statement</li>
+            <li><strong>Revenue Receipt</strong> → creates NO liability; non-redeemable (e.g. taxes, fees, fines)</li>
+            <li><strong>Capital Receipt</strong> → creates liability or reduces assets (e.g. loans taken, disinvestment)</li>
+            <li>Revenue Budget = current year income and expenditure flows</li>
+            <li>Capital Budget = govt assets and liabilities (long-term)</li>
+          </ul>
+          <div class="divider section-gap"></div>
+          <div class="sub-label">Deficit Types</div>
+          <div class="formula-box"><span>Revenue Deficit (RD):</span> Revenue Expenditure − Revenue Receipts</div>
+          <div class="formula-box"><span>Fiscal Deficit (FD):</span> Total Expenditure − Revenue Receipts − Capital Receipts (excl. borrowings)</div>
+          <div class="formula-box"><span>Primary Deficit (PD):</span> Fiscal Deficit − Interest Payments</div>
+          <ul class="facts" style="margin-top:8px;">
+            <li>Fiscal Deficit safety limit = 3% of GDP (IMF standard); India target: 5% of GDP</li>
+            <li><strong>Ricardian Equivalence</strong> → tax cut causes people to save more; national savings unchanged</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub-label">FRBMA &amp; GST</div>
+          <ul class="facts">
+            <li><strong>FRBMA 2003</strong> → Fiscal Responsibility &amp; Budget Management Act; effective July 2004</li>
+            <li>FRBMA requires 3 policy statements: Medium-Term Fiscal Policy | Fiscal Policy Strategy | Macroeconomic Framework</li>
+            <li>FRBMA 2018 amendment (NK Singh Committee): Debt/GDP target 40% for Central Govt by 2025</li>
+            <li>GST = Single comprehensive indirect destination-based consumption tax</li>
+            <li>GST operational from 1 July 2017; introduced via <strong>101st Constitutional Amendment Act → Article 246A</strong></li>
+            <li>GST Rates: 0%, 3%, 5%, 12%, 18%, 28%</li>
+            <li>Tobacco products → attract both GST AND Central Excise Duty</li>
+            <li>Alcoholic liquor → State Govt continues to levy VAT (kept outside GST)</li>
+          </ul>
+          <div class="divider section-gap"></div>
+          <div class="sub-label">Key Tax Concepts</div>
+          <ul class="facts">
+            <li><strong>Excise Duty</strong> → on goods produced within the country</li>
+            <li><strong>Customs Duty</strong> → on goods imported into or exported from the country</li>
+            <li>Cascading effect = tax on tax (double taxation); eliminated by GST</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 9 -->
+  <div class="unit-header" style="border-radius:6px;margin-top:10px;margin-bottom:0;background:linear-gradient(90deg,#b35500,#7a3a00);"><h2 style="font-size:15px;">Chapter 9 — Balance of Payments &amp; Foreign Exchange</h2></div>
+  <div class="chapter" style="border-radius:0 0 6px 6px;">
+    <div class="chapter-body">
+      <div class="two-col">
+        <div>
+          <div class="sub-label">Balance of Payments (BOP)</div>
+          <ul class="facts">
+            <li>BOP = systematic record of all economic transactions of a country with rest of world in a year</li>
+            <li>3 accounts: Current Account + Capital Account + Financial Account + Errors &amp; Omissions</li>
+            <li>Current A/c surplus → nation is LENDER to other countries</li>
+            <li>Current A/c deficit → nation is BORROWER from other countries</li>
+            <li>BOP Deficit → RBI sells foreign exchange = Official Reserve Sale/Transaction</li>
+            <li>Decrease in Official Reserves → BOP Deficit</li>
+            <li>Increase in Official Reserves → BOP Surplus</li>
+            <li><strong>Autonomous transactions</strong> → determined by profit motive (not to correct BOP)</li>
+            <li><strong>Accommodating transactions</strong> → done to cover BOP imbalances (e.g. IMF borrowing)</li>
+            <li>Net Invisibles = Export − Import of Services, Transfers, Factor Income</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub-label">Exchange Rates &amp; International Monetary System</div>
+          <ul class="facts">
+            <li><strong>Fixed Rate:</strong> Govt/RBI maintains a set exchange rate; prone to speculative attacks</li>
+            <li><strong>Flexible Rate:</strong> Determined purely by demand and supply in forex market</li>
+            <li><strong>Managed Float:</strong> Primarily market-determined but RBI intervenes selectively</li>
+            <li><strong>PPP Theory</strong> → Long-run exchange rates equalize purchasing power across countries</li>
+            <li>Depreciation of domestic currency → Exports rise, Imports fall, NI increases</li>
+            <li>Appreciation of domestic currency → Exports fall, Imports rise, NI decreases</li>
+            <li><strong>Gold Standard:</strong> 1870 to 1914 (Specie = precious metals)</li>
+            <li><strong>Bretton Woods:</strong> 1944–1971; USD pegged to gold at $35/ounce; IMF and World Bank formed</li>
+            <li><strong>Smithsonian Agreement:</strong> 1971 (after Bretton Woods collapse)</li>
+            <li><strong>SDRs</strong> (Special Drawing Rights / Paper Gold) created by IMF in 1967</li>
+            <li><strong>EMU:</strong> Jan 1999; Euro notes introduced 2002</li>
+            <li><strong>India:</strong> Rupee pegged to Pound till Sep 1975; LERMS 1992; flexible rate 1993</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────── UNIT III ─────────── -->
+  <div class="unit-header" style="margin-top:36px;"><h2>Unit III — Indian Economic Development (IED)</h2></div>
+
+  <!-- CH 10 -->
+  <div class="chapter">
+    <div class="chapter-header"><h3>Chapter 10 — Development Experience 1947–1991</h3></div>
+    <div class="chapter-body">
+      <div class="two-col">
+        <div>
+          <div class="sub-label">Planning &amp; Agriculture</div>
+          <ul class="facts">
+            <li>Five Year Plans → directed by Planning Commission (set up 1950)</li>
+            <li>Planning Commission replaced by NITI Aayog in 2015</li>
+            <li>Main reason for agricultural stagnation → Land Settlement system</li>
+            <li><strong>Green Revolution</strong> → Food grain production (wheat and rice); late 1960s; Punjab/Haryana/UP</li>
+            <li><strong>Golden Revolution</strong> → Honey and Horticulture production</li>
+            <li><strong>White Revolution = Operation Flood</strong> → Milk/Dairy (led by Verghese Kurien)</li>
+            <li><strong>Blue Revolution</strong> → Fish production</li>
+            <li>Food for Work program initiated: <strong>1970</strong></li>
+            <li>RRB (Regional Rural Banks) established: <strong>1975</strong></li>
+            <li>SSA (Sarva Shiksha Abhiyan) launched: <strong>2001</strong></li>
+            <li>TATA Airlines established: <strong>1932</strong></li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub-label">Employment &amp; Industry</div>
+          <ul class="facts">
+            <li><strong>Open unemployment</strong> → Urban; educated people willing to work but unable to find jobs</li>
+            <li><strong>Disguised unemployment</strong> → Rural; more workers than needed in agriculture sector</li>
+            <li>Educated unemployment → Serious threat to India according to economists</li>
+            <li><strong>FDI</strong> = Foreign Direct Investment (long-term; in real productive assets)</li>
+            <li><strong>FII</strong> = Foreign Institutional Investment (short-term; portfolio/financial assets)</li>
+            <li>Public Goods produced directly by government = Public Production</li>
+            <li><strong>HDI</strong> = Human Development Index → Education + Health + Standard of Living (Income)</li>
+            <li>India's IMR (Infant Mortality Rate) is higher than Bangladesh</li>
+            <li>Gender Pay Gap → difference in earnings between men and women in workforce</li>
+            <li>Infrastructure = support system enabling efficient working of modern industries</li>
+            <li>Telecom → NOT considered basic infrastructure for low-income countries</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 11 -->
+  <div class="unit-header" style="border-radius:6px;margin-top:10px;margin-bottom:0;background:linear-gradient(90deg,#b35500,#7a3a00);"><h2 style="font-size:15px;">Chapter 11 — Economic Reforms Since 1991 &amp; Human Development</h2></div>
+  <div class="chapter" style="border-radius:0 0 6px 6px;">
+    <div class="chapter-body">
+      <div class="two-col">
+        <div>
+          <div class="sub-label">LPG Reforms 1991</div>
+          <ul class="facts">
+            <li><strong>Liberalisation</strong> → Removing govt controls, licences, permits; free markets</li>
+            <li><strong>Privatisation</strong> → Transfer of ownership from public sector to private hands</li>
+            <li><strong>Globalisation</strong> → Integration of domestic economy with world economy</li>
+            <li>Foreign exchange reforms implemented: <strong>1991</strong></li>
+            <li>LERMS (dual exchange rate system): <strong>1992</strong></li>
+            <li>India moved to flexible exchange rate: <strong>1993</strong></li>
+            <li>India accepted Article VIII of IMF: <strong>1994</strong></li>
+            <li>Disinvestment = government selling its equity stake in public sector enterprises</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub-label">Schemes &amp; Committees</div>
+          <ul class="facts">
+            <li><strong>MUDRA Bank</strong> → Micro Units Development &amp; Refinance Agency (supports MSME sector)</li>
+            <li><strong>PM Gramoday Yojana</strong> → provision of minimum basic amenities in rural areas</li>
+            <li><strong>NRLM / Aajeevika</strong> → National Rural Livelihood Mission; Self Help Groups (SHG) 1999</li>
+            <li><strong>SSA</strong> = Sarva Shiksha Abhiyan: 2001 (Universal elementary education scheme)</li>
+            <li><strong>Narasimham Committee I</strong> → Reduce CRR and SLR to improve bank profitability and efficiency</li>
+            <li><strong>PJ Nayak Committee</strong> → Create Bank Investment Company (BIC); Govt PSU stake below 50%</li>
+            <li>Labour Force Participation Ratio = Total Labour Force / Total Population</li>
+            <li>Open unemployment = mainly urban | Disguised unemployment = mainly rural</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────── COMMON MISTAKES ─────────── -->
+  <div class="unit-standalone"><h2>Common Mistakes &amp; Corrections</h2></div>
+  <div class="chapter" style="border-radius:6px;margin-top:0;">
+    <div class="chapter-body" style="padding:0;">
+      <table class="mistakes-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">Topic</th>
+            <th style="width:28%;">✗ Wrong Answer</th>
+            <th style="width:50%;">✓ Correct Answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PPC in Recession</td>
+            <td class="wrong">PPC shifts to the LEFT</td>
+            <td class="right">PPC shows NO EFFECT. Under-utilisation means economy operates INSIDE PPC. A left shift means actual permanent loss of resources or technology.</td>
+          </tr>
+          <tr>
+            <td>Shut-Down Point</td>
+            <td class="wrong">Shut-Down = TR = TC</td>
+            <td class="right">Shut-Down Point = TR = TVC. Production continues as long as TR ≥ TVC. TR = TC is the BREAK-EVEN point where normal profit is earned.</td>
+          </tr>
+          <tr>
+            <td>Area under MC curve</td>
+            <td class="wrong">Area under MC = Total Cost (TC)</td>
+            <td class="right">Area under the MC curve = TVC (Total Variable Cost). TC cannot equal Sum of MC. Only TR = Sum of MR is the correct summation rule.</td>
+          </tr>
+          <tr>
+            <td>Budget Line points</td>
+            <td class="wrong">Each point on BL shows MRS of two goods</td>
+            <td class="right">Each point on BL shows the RATIO OF PRICES (P₁/P₂). MRS equals the price ratio ONLY at the equilibrium point on the indifference curve.</td>
+          </tr>
+          <tr>
+            <td>Slope of Budget Line</td>
+            <td class="wrong">Slope of BL = MRS</td>
+            <td class="right">Slope of Budget Line = −P₁/P₂ (Price Ratio = Marginal Rate of Exchange). MRS = P₁/P₂ only at consumer equilibrium point, not everywhere.</td>
+          </tr>
+          <tr>
+            <td>If MRS_xy &gt; Px/Py</td>
+            <td class="wrong">Consumer buys MORE of Y</td>
+            <td class="right">Consumer buys MORE OF X (not Y) until MRS_xy falls back to equal Px/Py. Higher MRS means X gives more utility per rupee.</td>
+          </tr>
+          <tr>
+            <td>AR = MR = Price</td>
+            <td class="wrong">True in ALL market structures</td>
+            <td class="right">AR = Price is true in ALL markets (PC, Monopoly, Monopolistic). But AR = MR = Price is TRUE ONLY in Perfect Competition.</td>
+          </tr>
+          <tr>
+            <td>AC and AVC curves</td>
+            <td class="wrong">AC and AVC meet at their minimum points</td>
+            <td class="right">AC and AVC NEVER meet. The vertical distance between them equals AFC, which approaches zero but never actually reaches zero.</td>
+          </tr>
+          <tr>
+            <td>GDP Deflator</td>
+            <td class="wrong">Includes price of imported goods</td>
+            <td class="right">GDP Deflator does NOT include price of imported goods because GDP measures only domestic production.</td>
+          </tr>
+          <tr>
+            <td>Household loan interest</td>
+            <td class="wrong">Interest on household loan is counted in NI</td>
+            <td class="right">Only interest on FIRM or COMPANY loan is counted in NI. Interest paid on household loans is NOT counted in National Income.</td>
+          </tr>
+          <tr>
+            <td>TC formula</td>
+            <td class="wrong">TC = Sum of MC (like TR = Sum of MR)</td>
+            <td class="right">WRONG. Only TR = Sum of MR is correct. TVC = Sum of MC. TC includes TFC which has nothing to do with MC.</td>
+          </tr>
+          <tr>
+            <td>When MPC changes in AD model</td>
+            <td class="wrong">The AD line shifts upward or downward</td>
+            <td class="right">AD line SWINGS (slope changes, it rotates) when MPC changes. AD line SHIFTS (parallel movement) only when autonomous spending A changes.</td>
+          </tr>
+          <tr>
+            <td>Primary Deficit meaning</td>
+            <td class="wrong">PD includes interest payments</td>
+            <td class="right">PD = Fiscal Deficit MINUS Interest Payments. Primary Deficit shows how much govt borrows for purposes OTHER than paying interest on past debt.</td>
+          </tr>
+          <tr>
+            <td>Luxury goods elasticity</td>
+            <td class="wrong">Luxury goods have elastic demand (Ed &gt; 1)</td>
+            <td class="right">Luxury goods generally have INELASTIC demand (Ed &lt; 1) because wealthy buyers are less sensitive to price. Essentials tend to have elastic demand (many substitutes).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─────────── KEY ECONOMISTS ─────────── -->
+  <div class="unit-standalone"><h2>Key Economists &amp; Their Contributions</h2></div>
+  <div class="chapter" style="border-radius:6px;margin-top:0;">
+    <div class="chapter-body" style="padding:0;">
+      <table class="eco-table">
+        <thead>
+          <tr><th style="width:25%;">Economist</th><th>Key Contribution</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Adam Smith (1723–1790)</td><td>Father of Modern Economics. Wealth of Nations (1776). Economics = Science of Wealth. Invented concept of Invisible Hand. Advocated free markets and laissez-faire.</td></tr>
+          <tr><td>J.M. Keynes (1883–1946)</td><td>Father of Macroeconomics. General Theory of Employment, Interest and Money (1936). Effective Demand Principle. Educated at Kings College Cambridge. Involved in post-WW1 diplomacy.</td></tr>
+          <tr><td>Alfred Marshall</td><td>Father of Microeconomics. Principles of Economics. Welfare definition of economics (study of mankind in ordinary business of life). Master of Partial Equilibrium Analysis.</td></tr>
+          <tr><td>Lionel Robbins</td><td>Scarcity definition: Economics is science of human behaviour as relationship between ends and scarce means with alternative uses. Introduced concept of Scale of Preferences.</td></tr>
+          <tr><td>A.C. Pigou</td><td>Economics of Welfare. Welfare definition of economics. Concept of externalities and Pigouvian tax. Argued for govt intervention to correct market failures.</td></tr>
+          <tr><td>Ragnar Frisch</td><td>First economist to formally divide Economics into Microeconomics and Macroeconomics. Nobel Prize in Economics 1969.</td></tr>
+          <tr><td>Paul Sweezy</td><td>Developed Kinked Demand Curve model to explain price rigidity (sticky prices) in Oligopoly markets without formal collusion.</td></tr>
+          <tr><td>Amartya Sen</td><td>Food Availability Decline (FAD) theory and Entitlements Approach to famines. Capability Approach to development. Nobel Prize in Economics 1998. Contributed to HDI development.</td></tr>
+          <tr><td>Robert Triffin</td><td>Triffin Dilemma: pointed out inherent flaw in Bretton Woods system. Suggested IMF should become a deposit bank for central banks.</td></tr>
+          <tr><td>Irving Fisher</td><td>Quantity Theory of Money (MV = PT). Fisher Equation: Nominal Interest Rate = Real Interest Rate + Expected Inflation Rate.</td></tr>
+          <tr><td>Prof. Sener</td><td>Gave the current modern definition of Economics adopted in contemporary economics textbooks.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─────────── DATES & COMMITTEES ─────────── -->
+  <div class="unit-standalone"><h2>Important Dates, Timelines &amp; Committees</h2></div>
+  <div class="chapter" style="border-radius:6px;margin-top:0;">
+    <div class="chapter-body">
+      <div class="two-col">
+        <div>
+          <div class="sub-label">International Economic History</div>
+          <table class="dates-table" style="margin-top:0;">
+            <tbody>
+              <tr><td>1776</td><td>Adam Smith publishes Wealth of Nations</td></tr>
+              <tr><td>1870–1914</td><td>Gold Standard era (Specie = precious metals)</td></tr>
+              <tr><td>1929</td><td>Great Depression begins (USA unemployment 3% to 25%; output fell 33%)</td></tr>
+              <tr><td>1936</td><td>Keynes publishes General Theory of Employment, Interest and Money</td></tr>
+              <tr><td>1944</td><td>Bretton Woods Conference; IMF and World Bank (IBRD) established</td></tr>
+              <tr><td>1944–1971</td><td>Bretton Woods System (USD pegged to gold at $35 per ounce)</td></tr>
+              <tr><td>1967</td><td>SDRs (Special Drawing Rights = Paper Gold) created by IMF</td></tr>
+              <tr><td>1971</td><td>Bretton Woods collapses; Smithsonian Agreement signed</td></tr>
+              <tr><td>1976</td><td>IMF revised Articles allowed currencies to float or peg</td></tr>
+              <tr><td>1991</td><td>Argentina adopted currency board (Peso = USD 1:1); abandoned in 2002</td></tr>
+              <tr><td>Jan 1999</td><td>European Monetary Union created; Euro as common currency</td></tr>
+              <tr><td>2002</td><td>Actual Euro notes and coins introduced into circulation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="sub-label">Indian Economic History</div>
+          <table class="dates-table" style="margin-top:0;">
+            <tbody>
+              <tr><td>1932</td><td>TATA Airlines established</td></tr>
+              <tr><td>1947</td><td>Independence; Indian Rupee pegged to British Pound Sterling</td></tr>
+              <tr><td>1950</td><td>Planning Commission established</td></tr>
+              <tr><td>1951</td><td>First Five Year Plan launched</td></tr>
+              <tr><td>1966–67</td><td>Green Revolution begins (wheat production breakthrough)</td></tr>
+              <tr><td>1969</td><td>Bank Nationalisation (14 major commercial banks)</td></tr>
+              <tr><td>1970</td><td>Food for Work programme initiated</td></tr>
+              <tr><td>1975</td><td>Regional Rural Banks (RRBs) established</td></tr>
+              <tr><td>Sep 1975</td><td>Rupee de-linked from Pound Sterling</td></tr>
+              <tr><td>1991</td><td>LPG Reforms; Balance of Payments crisis; IMF loan taken</td></tr>
+              <tr><td>1992</td><td>LERMS (Liberalised Exchange Rate Management System) introduced</td></tr>
+              <tr><td>1993</td><td>India moves to flexible/market-determined exchange rate</td></tr>
+              <tr><td>1994</td><td>India accepts Article VIII of IMF (current account convertibility)</td></tr>
+              <tr><td>1999</td><td>NRLM/SHG Self Help Group movement begins</td></tr>
+              <tr><td>2001</td><td>SSA (Sarva Shiksha Abhiyan) for universal elementary education</td></tr>
+              <tr><td>Jan 2015</td><td>CSD revised; GVA at Basic Prices (GVA_BP) adopted</td></tr>
+              <tr><td>2003</td><td>FRBMA (Fiscal Responsibility &amp; Budget Management Act) enacted</td></tr>
+              <tr><td>July 2004</td><td>FRBMA comes into effect</td></tr>
+              <tr><td>8 Sep 2016</td><td>President gives assent to GST Constitutional Amendment</td></tr>
+              <tr><td>1 Jul 2017</td><td>GST becomes operational (101st Constitutional Amendment; Article 246A)</td></tr>
+              <tr><td>2018</td><td>FRBMA amended; NK Singh Committee recommendations adopted; Debt/GDP target 40% by 2025</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="divider section-gap"></div>
+      <div class="sub-label">Legislative &amp; Policy Milestones — Key Committee Recommendations</div>
+      <div class="two-col">
+        <ul class="facts">
+          <li><strong>Narasimham Committee I (1991):</strong> Reduce CRR and SLR; improve bank profitability and operational efficiency</li>
+          <li><strong>PJ Nayak Committee:</strong> Create Bank Investment Company (BIC); reduce Govt equity stake in PSU banks below 50%</li>
+        </ul>
+        <ul class="facts">
+          <li><strong>NK Singh Committee (2018):</strong> Replace fixed FD target with flexible fiscal glide path; Debt/GDP target 40% for Central Govt by 2025; introduced escape clauses</li>
+          <li><strong>Monetary Policy Committee (MPC):</strong> 6 members total; 3 from RBI (Governor, 2 Deputy Governors) + 3 external members nominated by Govt</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────── ALL FORMULAS ─────────── -->
+  <div class="unit-standalone"><h2>Quick Revision — All Important Formulas</h2></div>
+  <div class="chapter" style="border-radius:6px;margin-top:0;">
+    <div class="chapter-body" style="padding:0;">
+      <table class="fml-table">
+        <thead>
+          <tr><th style="width:35%;">Formula / Concept</th><th>Expression and Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Consumer Equilibrium (Cardinal Utility)</td><td>MUₓ / Pₓ = MUᵧ / Pᵧ (Utility from last rupee spent must be equal across all goods)</td></tr>
+          <tr><td>Consumer Equilibrium (Ordinal / IC)</td><td>MRSₓᵧ = Pₓ / Pᵧ (Slope of IC = Slope of Budget Line)</td></tr>
+          <tr><td>Slope of Budget Line</td><td>−P₁/P₂ (also called Marginal Rate of Exchange between two goods)</td></tr>
+          <tr><td>MU in Money Terms</td><td>MU (in utils) divided by MU of one rupee (MUm)</td></tr>
+          <tr><td>Price Elasticity of Demand</td><td>Ed = −(1/Slope of DD) × (P/Q) = −(ΔQ/ΔP) × (P/Q)</td></tr>
+          <tr><td>Price Elasticity of Supply</td><td>Es = (1/Slope of SS) × (P/Q) = (ΔQ/ΔP) × (P/Q)</td></tr>
+          <tr><td>Total Cost</td><td>TC = TFC + TVC = AC × Q</td></tr>
+          <tr><td>Marginal Cost</td><td>MC = ΔTVC / ΔQ = ΔTC / ΔQ = TVCₙ − TVCₙ₋₁</td></tr>
+          <tr><td>Average Cost</td><td>AC = AFC + AVC = TC / Q</td></tr>
+          <tr><td>Total Revenue</td><td>TR = P × Q = AR × Q = Sum of MR</td></tr>
+          <tr><td>Marginal Revenue</td><td>MR = TRₙ − TRₙ₋₁ = ΔTR / ΔQ</td></tr>
+          <tr><td>Marginal Revenue Product of Labour</td><td>MRP_L = MR × MP_L (demand curve for labour)</td></tr>
+          <tr><td>GDP – Expenditure Method</td><td>GDP_MP = C + I + G + (X − M)</td></tr>
+          <tr><td>GDP – Income Method</td><td>GDP = Wages (w) + Profit (P) + Interest (IN) + Rent (R)</td></tr>
+          <tr><td>NNP at Factor Cost (Money Income)</td><td>NNP_FC = GDP_MP − Depreciation − Net Indirect Taxes + NFIA</td></tr>
+          <tr><td>GVA at Market Price</td><td>GVA_MP = GVA_BP + Net Production Taxes</td></tr>
+          <tr><td>Consumer Price Index (CPI)</td><td>(Prices of Current Year / Prices of Base Year) × 100</td></tr>
+          <tr><td>Fisher Equation</td><td>Nominal Interest Rate = Real Interest Rate + Expected Inflation Rate</td></tr>
+          <tr><td>Expenditure Multiplier</td><td>k = 1/(1−MPC) = 1/MPS</td></tr>
+          <tr><td>Tax Multiplier</td><td>−MPC/(1−MPC) = −MPC/MPS</td></tr>
+          <tr><td>Balanced Budget Multiplier</td><td>= 1 (always equal to 1 regardless of MPC value)</td></tr>
+          <tr><td>Equilibrium National Income</td><td>Y* = (C̄ + Ī) / (1−MPC) = Autonomous Expenditure × k</td></tr>
+          <tr><td>MPC and MPS relationship</td><td>MPC + MPS = 1 | APC + APS = 1 | MPC = ΔC/ΔY</td></tr>
+          <tr><td>Money Multiplier (Credit Multiplier)</td><td>1 / CRR (Cash Reserve Ratio determines how much banks can multiply money)</td></tr>
+          <tr><td>Quantity Theory of Money (Fisher)</td><td>M × V = P × T (Money × Velocity = Price × Transactions)</td></tr>
+          <tr><td>Revenue Deficit</td><td>Revenue Expenditure − Revenue Receipts</td></tr>
+          <tr><td>Fiscal Deficit</td><td>Total Expenditure − (Revenue Receipts + Non-Debt Capital Receipts)</td></tr>
+          <tr><td>Primary Deficit</td><td>Fiscal Deficit − Interest Payments on past government borrowings</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─────────── NUMERICAL EXAMPLES ─────────── -->
+  <div class="unit-standalone"><h2>Quick Numerical Methods with Solved Examples</h2></div>
+  <div class="num-grid" style="margin-top:0;">
+
+    <div class="num-card">
+      <h4>1. Price Elasticity of Demand</h4>
+      <p>Formula: Ed = (1/Slope) × (P/Q)</p>
+      <p>Given: Slope = −0.5, P = Rs 20, Q = 50 units</p>
+      <p class="ans">Ed = (1/0.5) × (20/50) = 2 × 0.4 = <strong>0.8 → Inelastic demand</strong></p>
+    </div>
+
+    <div class="num-card">
+      <h4>5. MPC and MPS Calculation</h4>
+      <p>Given: MPC = 2 × MPS; find MPS, MPC, Multiplier</p>
+      <p>MPC + MPS = 1 → 2MPS + MPS = 1 → 3MPS = 1</p>
+      <p class="ans">MPS = 1/3; MPC = 2/3; <strong>Multiplier k = 1/(1/3) = 3</strong></p>
+    </div>
+
+    <div class="num-card">
+      <h4>2. Market Price — Basic</h4>
+      <p>Qd = 20 − 3Pₓ; individual demand = 8 units</p>
+      <p>8 = 20 − 3Pₓ → 3Pₓ = 12</p>
+      <p class="ans"><strong>Pₓ = Rs 4</strong></p>
+    </div>
+
+    <div class="num-card">
+      <h4>6. Multiplier — Change in Equilibrium Income</h4>
+      <p>Given: MPC = 0.8; ΔG = Rs 500 crore</p>
+      <p>Multiplier k = 1/(1−0.8) = 1/0.2 = 5</p>
+      <p class="ans">ΔY = k × ΔG = 5 × 500 = <strong>Rs 2500 crore</strong></p>
+    </div>
+
+    <div class="num-card">
+      <h4>3. Market Equilibrium (Multiple Consumers &amp; Firms)</h4>
+      <p>Individual Dₓ = 10 − 2Pₓ (4000 consumers); Individual Sₓ = 10 + 2Pₓ (1000 firms)</p>
+      <p>4000(10−2Pₓ) = 1000(10+2Pₓ)</p>
+      <p>40000 − 8000Pₓ = 10000 + 2000Pₓ</p>
+      <p class="ans">30000 = 10000Pₓ → <strong>Pₓ = Rs 3</strong></p>
+    </div>
+
+    <div class="num-card">
+      <h4>7. Consumer Equilibrium — MU Test</h4>
+      <p>Ice cream price = Rs 30; MU from 3rd unit = 90 utils</p>
+      <p>MU of Rs 1 = 3 utils</p>
+      <p>MU in money = 90/3 = 30. Price = 30.</p>
+      <p class="ans">MU in money = Price → <strong>Consumer at equilibrium. Do NOT buy more.</strong></p>
+    </div>
+
+    <div class="num-card">
+      <h4>4. Tax on Supply — New Equilibrium Price</h4>
+      <p>Qd = 1000 − P; Qs = 700 + 2P; Tax = Rs 3 per unit</p>
+      <p>Replace P with (P−3) in supply: 700 + 2(P−3) = 1000 − P</p>
+      <p>694 + 2P = 1000 − P → 3P = 306</p>
+      <p class="ans"><strong>P = Rs 102</strong></p>
+    </div>
+
+    <div class="num-card">
+      <h4>8. Balanced Budget Multiplier</h4>
+      <p>Govt increases both G and T by Rs 500 crore</p>
+      <p>BBM = 1 always</p>
+      <p class="ans"><strong>ΔY = Rs 500 crore</strong></p>
+    </div>
+
+    <div class="num-card" style="grid-column:1/3;">
+      <h4>9. Saving Equilibrium Income</h4>
+      <p>Saving function: S = −200 + 0.2Y; find Y when S = 0</p>
+      <p>0 = −200 + 0.2Y → 0.2Y = 200</p>
+      <p class="ans"><strong>Y = Rs 1000</strong></p>
+    </div>
+
+  </div>
+
+  <!-- ─────────── MASTER ONE-LINERS ─────────── -->
+  <div class="unit-standalone" style="margin-top:28px;"><h2>Master One-Liners — Must Remember Before CUET</h2></div>
+  <div class="chapter" style="border-radius:6px;margin-top:0;">
+    <div class="chapter-body" style="padding:0;">
+      <table class="oneliners-table">
+        <thead>
+          <tr><th style="width:22%;">Topic</th><th>One-Liner to Remember for CUET</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>PPF / PPC</td><td>PPC shows POSSIBILITY only. Recession = economy operates INSIDE PPC (not left shift). Left shift = actual loss of resources/technology.</td></tr>
+          <tr><td>Break-Even vs Shut-Down</td><td>Break-Even: TR = TC = AR = AC (normal profit earned). Shut-Down: TR = TVC. These are completely different points — do not confuse.</td></tr>
+          <tr><td>Cost formula trap</td><td>TC is NOT equal to Sum of MC. Only TR = Sum of MR is correct. TVC = Sum of MC. Area under MC curve = TVC, not TC.</td></tr>
+          <tr><td>AC and AVC curves</td><td>AC and AVC NEVER meet because the gap between them (AFC) can never become zero as long as there are fixed costs.</td></tr>
+          <tr><td>Market structures</td><td>AR = Price is true in ALL markets. But AR = MR = Price is TRUE ONLY in Perfect Competition.</td></tr>
+          <tr><td>Budget Line</td><td>Points on BL show RATIO OF PRICES (P₁/P₂), not MRS. MRS equals the price ratio ONLY at the consumer equilibrium point.</td></tr>
+          <tr><td>Consumer choice rule</td><td>MRS_xy &gt; Px/Py → buy MORE X. MRS_xy &lt; Px/Py → buy MORE Y. Adjust till MRS = price ratio.</td></tr>
+          <tr><td>MPC Multiplier</td><td>MPC + MPS = 1. APC + APS = 1. Balanced Budget Multiplier = 1 ALWAYS regardless of MPC value.</td></tr>
+          <tr><td>AD line movement</td><td>Change in autonomous spending A → line SHIFTS (parallel). Change in MPC → line SWINGS (slope changes / rotates).</td></tr>
+          <tr><td>APC and APS</td><td>APC falls and APS rises as National Income rises. APC = APS only at equilibrium level of income.</td></tr>
+          <tr><td>Stock vs Flow</td><td>Inventory = Stock. Change in Inventory = Flow. Demand and Supply = both FLOW variables. Money Demand = Stock.</td></tr>
+          <tr><td>Real vs Nominal</td><td>Real NI rising = welfare of people rising. GDP Deflator: weights change (quantity-weighted). CPI: weights constant.</td></tr>
+          <tr><td>GDP Deflator rule</td><td>GDP Deflator does NOT include price of imported goods because GDP measures only domestic production.</td></tr>
+          <tr><td>NI inclusions</td><td>Interest on FIRM loan is counted in NI. Interest on HOUSEHOLD loan is NOT counted in National Income.</td></tr>
+          <tr><td>Money supply measures</td><td>M3 = Most commonly used money measure (Aggregate Monetary Resources). M1 = most liquid. M4 = least liquid.</td></tr>
+          <tr><td>Repo vs Reverse Repo</td><td>Repo: RBI BUYS securities from banks (injects money into economy). Reverse Repo: RBI SELLS securities to banks (absorbs money).</td></tr>
+          <tr><td>Fiscal Deficit limits</td><td>FD safety limit = 3% of GDP (IMF standard). Primary Deficit = Fiscal Deficit minus Interest Payments.</td></tr>
+          <tr><td>Ricardian Equivalence</td><td>Tax cut causes people to save more to pay future taxes → offsets govt dissaving → national savings remain unchanged.</td></tr>
+          <tr><td>BOP Current Account</td><td>Current Account Surplus = Nation is lender to world. Current Account Deficit = Nation borrows from world.</td></tr>
+          <tr><td>PPP Theory</td><td>Purchasing Power Parity is used for long-run exchange rate predictions under flexible exchange rate systems.</td></tr>
+          <tr><td>Invisible Hand</td><td>Adam Smith invented concept of Invisible Hand → raises price in Excess Demand, lowers price in Excess Supply.</td></tr>
+          <tr><td>FAD Theory</td><td>Amartya Sen: famines occur due to entitlement failure (FAD = Food Availability Decline). Not just shortage of food.</td></tr>
+          <tr><td>LR Cost Curves</td><td>Long-Run Average Cost (LAC) Curve = Planning Curve. Short-run AC (SAC) = Plant Curve.</td></tr>
+          <tr><td>Cobb-Douglas</td><td>α + β = 1 means Constant Returns to Scale. Greater than 1 means Increasing Returns. Less than 1 means Decreasing Returns.</td></tr>
+          <tr><td>DMU Law</td><td>Law of Diminishing Marginal Utility applies in SHORT RUN only. Also called Fundamental Law of Satisfaction / Fundamental Psychological Law.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <span>CUET VAULT</span> &nbsp;|&nbsp; CUET 2026 Economics Cheat Sheet &nbsp;|&nbsp; Micro · Macro · IED &nbsp;|&nbsp; May 2026 Edition &nbsp;|&nbsp; Based on NCERT + eBook
+</div>
+
+</body>
+</html>
